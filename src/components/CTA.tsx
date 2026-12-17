@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { SYSTEM_ACCESS_URL } from '../utils/system'
 
 export default function CTA() {
   return (
@@ -35,7 +36,9 @@ export default function CTA() {
             <ArrowRight size={16} />
           </a>
           <a
-            href="#"
+            href={SYSTEM_ACCESS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#222220] text-[#FFFFFF] hover:bg-[#2A2A27] border border-[#3A3A37] font-medium text-sm px-7 py-3.5 rounded-lg transition-all"
           >
             Acessar sistema

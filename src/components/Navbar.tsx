@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
+import { SYSTEM_ACCESS_URL } from '../utils/system'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -56,7 +57,9 @@ export default function Navbar() {
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="#"
+              href={SYSTEM_ACCESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm font-medium text-[#A3A39E] hover:text-[#FFFFFF] transition-colors px-2 py-1.5"
             >
               Acessar sistema
@@ -96,7 +99,10 @@ export default function Navbar() {
             ))}
             <div className="mt-3 pt-3 border-t border-[#2A2A27] flex flex-col gap-2">
               <a
-                href="#"
+                href={SYSTEM_ACCESS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
                 className="px-3 py-2 text-sm font-medium text-[#A3A39E] hover:text-[#FFFFFF] rounded-lg transition-colors text-center"
               >
                 Acessar sistema

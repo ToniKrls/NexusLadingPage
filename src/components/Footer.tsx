@@ -1,4 +1,5 @@
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp'
+import { SYSTEM_ACCESS_URL } from '../utils/system'
 
 interface FooterLink {
   label: string
@@ -16,7 +17,7 @@ export default function Footer() {
         { label: 'Funcionalidades', href: '#funcionalidades' },
         { label: 'Benefícios', href: '#beneficios' },
         { label: 'Planos comerciais', href: '#planos' },
-        { label: 'Acessar sistema', href: '#' },
+        { label: 'Acessar sistema', href: SYSTEM_ACCESS_URL, external: true },
       ],
     },
     {
