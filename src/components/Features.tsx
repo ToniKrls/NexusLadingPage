@@ -218,11 +218,10 @@ export default function Features() {
                 <button
                   type="button"
                   onClick={() => setActiveCard('transferencia')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md font-medium transition-all ${
-                    topCard === 'transferencia'
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md font-medium transition-all ${topCard === 'transferencia'
                       ? 'bg-[#2A2A27] text-[#FFFFFF] shadow-sm'
                       : 'text-[#73736E] hover:text-[#A3A39E]'
-                  }`}
+                    }`}
                 >
                   <ArrowLeftRight size={13} />
                   <span>Transferência entre lojas</span>
@@ -230,11 +229,10 @@ export default function Features() {
                 <button
                   type="button"
                   onClick={() => setActiveCard('lojas')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md font-medium transition-all ${
-                    topCard === 'lojas'
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md font-medium transition-all ${topCard === 'lojas'
                       ? 'bg-[#2A2A27] text-[#FFFFFF] shadow-sm'
                       : 'text-[#73736E] hover:text-[#A3A39E]'
-                  }`}
+                    }`}
                 >
                   <Store size={13} />
                   <span>Minhas lojas &amp; filiais</span>
@@ -255,11 +253,10 @@ export default function Features() {
               <div
                 onClick={() => setActiveCard('lojas')}
                 onMouseEnter={() => setHoveredCard('lojas')}
-                className={`absolute top-0 right-0 w-[82%] sm:w-[78%] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  topCard === 'lojas'
+                className={`absolute top-0 right-0 w-[82%] sm:w-[78%] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${topCard === 'lojas'
                     ? 'z-30 opacity-100 scale-100 shadow-ambient -translate-y-1'
                     : 'z-10 opacity-85 scale-[0.96] shadow-card hover:opacity-100'
-                }`}
+                  }`}
               >
                 <div className="bg-[#1D1D1B] rounded-xl border border-[#2F2F2B] p-2 sm:p-2.5 transition-colors">
                   <div className="flex items-center justify-between px-3 py-1.5 border-b border-[#2A2A27] mb-2 bg-[#181817] rounded-t-lg">
@@ -283,11 +280,10 @@ export default function Features() {
               <div
                 onClick={() => setActiveCard('transferencia')}
                 onMouseEnter={() => setHoveredCard('transferencia')}
-                className={`absolute bottom-0 left-0 w-[82%] sm:w-[78%] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  topCard === 'transferencia'
+                className={`absolute bottom-0 left-0 w-[82%] sm:w-[78%] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${topCard === 'transferencia'
                     ? 'z-30 opacity-100 scale-100 shadow-ambient translate-y-1'
                     : 'z-10 opacity-85 scale-[0.96] shadow-card hover:opacity-100'
-                }`}
+                  }`}
               >
                 <div className="bg-[#1D1D1B] rounded-xl border border-[#2F2F2B] p-2 sm:p-2.5 transition-colors">
                   <div className="flex items-center justify-between px-3 py-1.5 border-b border-[#2A2A27] mb-2 bg-[#181817] rounded-t-lg">

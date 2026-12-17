@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react'
+import { Check, MessageCircle } from 'lucide-react'
+import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp'
 
 const plans = [
   {
@@ -12,6 +13,7 @@ const plans = [
       'Atualizações incluídas',
     ],
     cta: 'Contratar plano',
+    whatsappMessage: WHATSAPP_MESSAGES.planIndividual,
     highlight: false,
   },
   {
@@ -27,6 +29,7 @@ const plans = [
       'Controle financeiro diário',
     ],
     cta: 'Contratar plano',
+    whatsappMessage: WHATSAPP_MESSAGES.planGestaoOs,
     highlight: false,
   },
   {
@@ -45,6 +48,7 @@ const plans = [
       'Controle de usuários e permissões',
     ],
     cta: 'Escolher plano Completo',
+    whatsappMessage: WHATSAPP_MESSAGES.planCompleto,
     highlight: true,
   },
 ]
@@ -148,7 +152,9 @@ export default function Pricing() {
               {/* Action Button */}
               <div>
                 <a
-                  href="#"
+                  href={getWhatsAppUrl(p.whatsappMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`w-full inline-flex items-center justify-center font-medium text-sm py-3.5 px-4 rounded-lg transition-all ${
                     p.highlight
                       ? 'bg-[#F5F5F4] text-[#151514] hover:bg-[#FFFFFF] shadow-md'
@@ -162,11 +168,23 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Pricing footnote */}
-        <div className="mt-12 text-center">
-          <p className="text-xs font-mono text-[#73736E]">
-            Estrutura comercial preparada para futuras configurações adicionais de faturamento.
+        {/* Consultant CTA */}
+        <div className="mt-14 pt-12 border-t border-[#E6E6E3] max-w-xl mx-auto text-center">
+          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#1D1D1B] mb-2">
+            Não sabe qual plano escolher?
+          </h3>
+          <p className="text-sm sm:text-base text-[#52524E] leading-relaxed mb-6">
+            Nossa equipe pode ajudar você a encontrar a solução ideal para o seu negócio.
           </p>
+          <a
+            href={getWhatsAppUrl(WHATSAPP_MESSAGES.consultant)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-[#FFFFFF] text-[#1D1D1B] hover:bg-[#EFEFEA] border border-[#D5D5D0] font-medium text-sm px-6 py-3 rounded-lg transition-all shadow-subtle"
+          >
+            <MessageCircle size={16} strokeWidth={1.75} aria-hidden="true" />
+            Falar com um consultor
+          </a>
         </div>
       </div>
     </section>

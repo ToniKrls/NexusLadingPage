@@ -1,7 +1,15 @@
+import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp'
+
+interface FooterLink {
+  label: string
+  href: string
+  external?: boolean
+}
+
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
-  const nav = [
+  const nav: { heading: string; links: FooterLink[] }[] = [
     {
       heading: 'Navegação',
       links: [
@@ -15,7 +23,11 @@ export default function Footer() {
       heading: 'Suporte',
       links: [
         { label: 'Perguntas frequentes', href: '#faq' },
-        // Contato via WhatsApp pendente de definição formal
+        {
+          label: 'Falar com um consultor',
+          href: getWhatsAppUrl(WHATSAPP_MESSAGES.consultant),
+          external: true,
+        },
       ],
     },
     {
@@ -62,6 +74,9 @@ export default function Footer() {
                   <li key={l.label}>
                     <a
                       href={l.href}
+                      {...(l.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
                       className="text-sm text-[#A3A39E] hover:text-[#FFFFFF] transition-colors"
                     >
                       {l.label}

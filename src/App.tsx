@@ -9,6 +9,7 @@ import Pricing from './components/Pricing'
 import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <CTA />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   )
 }
