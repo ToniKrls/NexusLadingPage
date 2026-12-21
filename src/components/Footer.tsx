@@ -1,5 +1,6 @@
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '../utils/whatsapp'
 import { SYSTEM_ACCESS_URL } from '../utils/system'
+import { ROUTES } from '../utils/router'
 
 interface FooterLink {
   label: string
@@ -7,23 +8,24 @@ interface FooterLink {
   external?: boolean
 }
 
-export default function Footer() {
+export default function Footer({ onLegalPage = false }: { onLegalPage?: boolean }) {
+  const homePrefix = onLegalPage ? '/' : ''
   const currentYear = new Date().getFullYear()
 
   const nav: { heading: string; links: FooterLink[] }[] = [
     {
       heading: 'Navegação',
       links: [
-        { label: 'Funcionalidades', href: '#funcionalidades' },
-        { label: 'Benefícios', href: '#beneficios' },
-        { label: 'Planos comerciais', href: '#planos' },
+        { label: 'Funcionalidades', href: `${homePrefix}#funcionalidades` },
+        { label: 'Benefícios', href: `${homePrefix}#beneficios` },
+        { label: 'Planos comerciais', href: `${homePrefix}#planos` },
         { label: 'Acessar sistema', href: SYSTEM_ACCESS_URL, external: true },
       ],
     },
     {
       heading: 'Suporte',
       links: [
-        { label: 'Perguntas frequentes', href: '#faq' },
+        { label: 'Perguntas frequentes', href: `${homePrefix}#faq` },
         {
           label: 'Falar com um consultor',
           href: getWhatsAppUrl(WHATSAPP_MESSAGES.consultant),
@@ -34,8 +36,8 @@ export default function Footer() {
     {
       heading: 'Institucional',
       links: [
-        { label: 'Termos de uso', href: '#' },
-        { label: 'Privacidade de dados', href: '#' },
+        { label: 'Termos de uso', href: ROUTES.terms },
+        { label: 'Privacidade de dados', href: ROUTES.privacy },
       ],
     },
   ]
@@ -46,7 +48,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-[#262624]">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-3 mb-4">
+            <a href={onLegalPage ? '/' : '#'} className="flex items-center gap-3 mb-4">
               <img
                 src="/logo.png"
                 alt="Nexus Comercial Logo"

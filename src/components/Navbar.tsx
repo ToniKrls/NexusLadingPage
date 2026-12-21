@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import { SYSTEM_ACCESS_URL } from '../utils/system'
 
-export default function Navbar() {
+export default function Navbar({ onLegalPage = false }: { onLegalPage?: boolean }) {
+  const homePrefix = onLegalPage ? '/' : ''
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -13,10 +14,10 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { label: 'Funcionalidades', href: '#funcionalidades' },
-    { label: 'Benefícios', href: '#beneficios' },
-    { label: 'Planos', href: '#planos' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Funcionalidades', href: `${homePrefix}#funcionalidades` },
+    { label: 'Benefícios', href: `${homePrefix}#beneficios` },
+    { label: 'Planos', href: `${homePrefix}#planos` },
+    { label: 'FAQ', href: `${homePrefix}#faq` },
   ]
 
   return (
@@ -30,7 +31,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
+          <a href={onLegalPage ? '/' : '#'} className="flex items-center gap-3 group">
             <img
               src="/logo.png"
               alt="Nexus Comercial Logo"
@@ -65,7 +66,7 @@ export default function Navbar() {
               Acessar sistema
             </a>
             <a
-              href="#planos"
+              href={`${homePrefix}#planos`}
               className="text-sm font-medium bg-[#F5F5F4] text-[#151514] hover:bg-[#FFFFFF] px-4 py-2 rounded-lg transition-all shadow-sm"
             >
               Conhecer planos
@@ -108,7 +109,7 @@ export default function Navbar() {
                 Acessar sistema
               </a>
               <a
-                href="#planos"
+                href={`${homePrefix}#planos`}
                 onClick={() => setOpen(false)}
                 className="px-4 py-2.5 text-sm font-medium bg-[#F5F5F4] text-[#151514] hover:bg-[#FFFFFF] rounded-lg transition-colors text-center"
               >
